@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Photography Gallery - T-RAZTECH ENTERPRISE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: filter 0.3s;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(1.1);
+        }
+
+        .gallery-item a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-item p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 14, 26, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+        }
+
+        .lightbox-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-frame {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-frame img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.75);
+        }
+
+        .lightbox-button {
+            position: absolute;
+            border: none;
+            background: rgba(15, 23, 42, 0.85);
+            color: #f8fafc;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: grid;
+            place-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-button:hover {
+            background: rgba(59, 130, 246, 0.95);
+        }
+
+        .lightbox-close {
+            top: 20px;
+            right: 20px;
+        }
+
+        .lightbox-prev {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-next {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-caption {
+            margin-top: 18px;
+            color: #cbd5e1;
+            text-align: center;
+            max-width: 90vw;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-item img {
+                height: 200px;
+            }
+
+            .lightbox-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .lightbox-frame {
+                max-height: 85vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+        <header>
+            <h1>Nature Photography & Art Series</h1>
+            <p class="subtitle">Documentary photography — Nigerian wilderness collection</p>
+        </header>
+        <div class="gallery">
+            <div class="gallery-item">
+                <a href="#" data-index="0">
+                    <img src="./images/nature.png" alt="Sunflowers in Bloom">
+                    <div class="overlay">
+                        <h3>Sunflowers in Bloom</h3>
+                        <p>A hand gathers fleeting gold from the roadside, proving beauty survives even where nobody stops to notice it.</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="gallery-item">
+                <a href="#" data-index="2">
+                    <img src="./images/mandala.JPG" alt="Orbit of Silence">
+                    <div class="overlay">
+                        <h3>Orbit of Silence</h3>
+                        <p>Every layer circles inward like a soul returning home, proving chaos can still bloom into sacred symmetry.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="#" data-index="2">
+                    <img src="./images/trees.jpg" alt="The Forest Remembers">
+                    <div class="overlay">
+                        <h3>The Forest Remembers</h3>
+                        <p>Tall trees rise like ancient witnesses, guarding forgotten stories while the earth below keeps its silence intact.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="#" data-index="2">
+                    <img src="./images/cloud.JPG" alt="Cathedral of Clouds">
+                    <div class="overlay">
+                        <h3>Cathedral of Clouds</h3>
+                        <p>The clouds descend like a celestial curtain, turning an ordinary evening into a scene that feels ancient and prophetic.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="#" data-index="1">
+                    <img src="./images/sung.jpg" alt="Solar Witness">
+                    <div class="overlay">
+                        <h3>Solar Witness</h3>
+                        <p>A silent guardian sits beneath a burning sky, carrying the light like a crown while the world fades into shadow.</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="gallery-item">
+                <a href="#" data-index="2">
+                    <img src="./images/hamsa.JPG" alt="The Hand That Sees">
+                    <div class="overlay">
+                        <h3>The Hand That Sees</h3>
+                        <p>An ancient eye rests inside an open palm, guarding the fragile border between intuition, fate, and unseen truths.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox-overlay" id="lightbox" aria-hidden="true">
+        <div class="lightbox-frame">
+            <button class="lightbox-button lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+            <button class="lightbox-button lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
+            <img id="lightboxImage" src="" alt="" />
+            <button class="lightbox-button lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+        </div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        const galleryLinks = document.querySelectorAll('.gallery-item a');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        const images = Array.from(galleryLinks).map(link => {
+            const img = link.querySelector('img');
+            const overlayHeading = link.querySelector('.overlay h3');
+            const overlayText = link.querySelector('.overlay p');
+            return {
+                src: img.src,
+                alt: img.alt,
+                title: overlayHeading ? overlayHeading.textContent : img.alt,
+                description: overlayText ? overlayText.textContent : ''
+            };
+        });
+
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            const item = images[index];
+            if (!item) return;
+            currentIndex = index;
+            lightboxImage.src = item.src;
+            lightboxImage.alt = item.alt;
+            lightboxCaption.textContent = item.title + (item.description ? ' — ' + item.description : '');
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function showNext() {
+            openLightbox((currentIndex + 1) % images.length);
+        }
+
+        function showPrev() {
+            openLightbox((currentIndex - 1 + images.length) % images.length);
+        }
+
+        galleryLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const index = Number(link.dataset.index);
+                openLightbox(index);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', showNext);
+        lightboxPrev.addEventListener('click', showPrev);
+
+        lightbox.addEventListener('click', event => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (!lightbox.classList.contains('open')) return;
+            if (event.key === 'Escape') {
+                closeLightbox();
+            }
+            if (event.key === 'ArrowRight') {
+                showNext();
+            }
+            if (event.key === 'ArrowLeft') {
+                showPrev();
+            }
+        });
+    </script>
+</body>
+</html>
